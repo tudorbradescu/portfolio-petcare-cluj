@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cabinet Veterinar PetCare Cluj | Medicina Veterinară de Înaltă Calitate</title>
+  <meta name="description" content="Cabinet veterinar cu experiență în Cluj-Napoca. Consultații, vaccinări, chirurgie, urgențe 24/7. Dr. Andreea Moldovan – 15 ani experiență."/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --teal: #00897b;
+      --teal-light: #4db6ac;
+      --teal-dark: #004d40;
+      --white: #ffffff;
+      --off-white: #f8fdfc;
+      --grey: #546e7a;
+      --text: #1a2a2a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; cursor: none; }
+
+    /* CURSOR */
+    .cursor { position:fixed; width:12px; height:12px; background:var(--teal); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform 0.15s, background 0.3s; }
+    .cursor-follower { position:fixed; width:36px; height:36px; border:2px solid var(--teal); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0.6; transition:all 0.1s; }
+    body:hover .cursor { opacity:1; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; width:100%; z-index:1000; padding:20px 60px; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.95); backdrop-filter:blur(20px); border-bottom:1px solid rgba(0,137,123,0.1); }
+    .logo { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--teal-dark); font-weight:700; display:flex; align-items:center; gap:10px; }
+    .logo span { color:var(--teal); }
+    .logo-icon { width:36px; height:36px; background:var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:0.9rem; }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a { text-decoration:none; color:var(--grey); font-weight:500; font-size:0.9rem; letter-spacing:0.5px; transition:color 0.3s; }
+    .nav-links a:hover { color:var(--teal); }
+    .nav-cta { background:var(--teal); color:white; padding:10px 24px; border-radius:50px; text-decoration:none; font-weight:600; font-size:0.875rem; transition:all 0.3s; }
+    .nav-cta:hover { background:var(--teal-dark); transform:translateY(-2px); }
+
+    /* HERO */
+    .hero { min-height:100vh; display:flex; align-items:center; background: linear-gradient(135deg, #e0f2f1 0%, #f8fdfc 50%, #e8f5e9 100%); padding:120px 60px 60px; position:relative; overflow:hidden; }
+    .hero::before { content:''; position:absolute; top:-50%; right:-10%; width:600px; height:600px; background:radial-gradient(circle, rgba(0,137,123,0.08) 0%, transparent 70%); border-radius:50%; }
+    .hero::after { content:''; position:absolute; bottom:-20%; left:10%; width:400px; height:400px; background:radial-gradient(circle, rgba(76,175,80,0.05) 0%, transparent 70%); border-radius:50%; }
+    .hero-content { max-width:620px; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(0,137,123,0.1); color:var(--teal-dark); padding:8px 18px; border-radius:50px; font-size:0.8rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:28px; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4rem); line-height:1.1; color:var(--teal-dark); margin-bottom:24px; }
+    .hero h1 span { color:var(--teal); }
+    .hero p { font-size:1.1rem; color:var(--grey); line-height:1.7; margin-bottom:40px; max-width:500px; }
+    .hero-actions { display:flex; gap:16px; flex-wrap:wrap; }
+    .btn-primary { background:var(--teal); color:white; padding:16px 36px; border-radius:50px; text-decoration:none; font-weight:700; font-size:1rem; transition:all 0.3s; display:inline-flex; align-items:center; gap:10px; }
+    .btn-primary:hover { background:var(--teal-dark); transform:translateY(-3px); box-shadow:0 12px 30px rgba(0,137,123,0.3); }
+    .btn-secondary { border:2px solid var(--teal); color:var(--teal); padding:16px 36px; border-radius:50px; text-decoration:none; font-weight:700; font-size:1rem; transition:all 0.3s; }
+    .btn-secondary:hover { background:var(--teal); color:white; transform:translateY(-3px); }
+    .hero-stats { display:flex; gap:48px; margin-top:60px; padding-top:40px; border-top:1px solid rgba(0,137,123,0.15); }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--teal-dark); font-weight:700; }
+    .stat-label { font-size:0.85rem; color:var(--grey); }
+    .hero-visual { position:absolute; right:60px; top:50%; transform:translateY(-50%); width:380px; height:380px; display:flex; align-items:center; justify-content:center; }
+    .paw-circle { width:380px; height:380px; background:var(--teal); border-radius:50%; opacity:0.08; position:absolute; }
+    .paw-icon { font-size:8rem; color:var(--teal); opacity:0.35; position:relative; z-index:1; }
+
+    /* URGENTE BANNER */
+    .urgente { background:var(--teal-dark); color:white; padding:20px 60px; display:flex; align-items:center; justify-content:center; gap:24px; }
+    .urgente i { color:var(--teal-light); font-size:1.2rem; }
+    .urgente strong { font-size:1.1rem; }
+    .urgente span { color:var(--teal-light); }
+
+    /* SERVICII */
+    .servicii { padding:100px 60px; background:var(--off-white); }
+    .section-header { text-align:center; margin-bottom:60px; }
+    .section-label { font-size:0.8rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.8rem); color:var(--teal-dark); }
+    .servicii-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:28px; max-width:1200px; margin:0 auto; }
+    .serviciu-card { background:white; border-radius:20px; padding:36px; box-shadow:0 4px 20px rgba(0,0,0,0.06); transition:all 0.4s; border:1px solid rgba(0,137,123,0.08); }
+    .serviciu-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,137,123,0.15); }
+    .serviciu-icon { width:60px; height:60px; background:linear-gradient(135deg, var(--teal), var(--teal-light)); border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; color:white; margin-bottom:20px; }
+    .serviciu-card h3 { font-size:1.1rem; font-weight:700; color:var(--teal-dark); margin-bottom:10px; }
+    .serviciu-card p { font-size:0.9rem; color:var(--grey); line-height:1.6; }
+    .serviciu-price { margin-top:16px; font-weight:700; color:var(--teal); font-size:0.9rem; }
+
+    /* DESPRE */
+    .despre { padding:100px 60px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1200px; margin:0 auto; }
+    .despre-visual { position:relative; }
+    .despre-visual-box { background:linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%); border-radius:24px; padding:60px 40px; text-align:center; color:white; }
+    .despre-visual-box .dr-icon { font-size:6rem; margin-bottom:20px; opacity:0.9; }
+    .despre-visual-box h3 { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:8px; }
+    .despre-visual-box p { opacity:0.8; font-size:0.9rem; }
+    .despre-badge { position:absolute; bottom:-20px; right:-20px; background:white; border-radius:16px; padding:16px 20px; box-shadow:0 10px 30px rgba(0,0,0,0.12); display:flex; align-items:center; gap:12px; }
+    .despre-badge-icon { width:44px; height:44px; background:var(--teal); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.1rem; }
+    .despre-text h2 { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.5rem); color:var(--teal-dark); margin-bottom:20px; }
+    .despre-text p { color:var(--grey); line-height:1.8; margin-bottom:16px; }
+    .diplome { display:flex; flex-direction:column; gap:12px; margin-top:24px; }
+    .diploma-item { display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(0,137,123,0.06); border-radius:12px; border-left:3px solid var(--teal); }
+    .diploma-item i { color:var(--teal); }
+    .diploma-item span { font-size:0.9rem; font-weight:500; color:var(--teal-dark); }
+
+    /* RECENZII */
+    .recenzii { background:var(--teal-dark); color:white; padding:100px 60px; }
+    .recenzii .section-title { color:white; }
+    .recenzii .section-label { color:var(--teal-light); }
+    .recenzii-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:28px; max-width:1200px; margin:40px auto 0; }
+    .review-card { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:32px; backdrop-filter:blur(10px); }
+    .stars { color:gold; font-size:1rem; margin-bottom:16px; }
+    .review-text { font-size:0.95rem; line-height:1.7; opacity:0.9; margin-bottom:20px; }
+    .reviewer { display:flex; align-items:center; gap:12px; }
+    .reviewer-avatar { width:44px; height:44px; border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1rem; }
+    .reviewer-name { font-weight:600; font-size:0.9rem; }
+    .reviewer-pet { font-size:0.8rem; opacity:0.6; }
+
+    /* CONTACT */
+    .contact { padding:100px 60px; background:var(--off-white); }
+    .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:60px; max-width:1100px; margin:0 auto; }
+    .contact-info h2 { font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal-dark); margin-bottom:24px; }
+    .contact-item { display:flex; gap:16px; margin-bottom:24px; align-items:flex-start; }
+    .contact-icon { width:48px; height:48px; background:var(--teal); border-radius:12px; display:flex; align-items:center; justify-content:center; color:white; font-size:1rem; flex-shrink:0; }
+    .contact-detail h4 { font-weight:700; color:var(--teal-dark); margin-bottom:4px; }
+    .contact-detail p { color:var(--grey); font-size:0.9rem; line-height:1.5; }
+    .program-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:20px; }
+    .program-row { background:white; border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; font-size:0.85rem; }
+    .program-row strong { color:var(--teal-dark); }
+    .program-row span { color:var(--teal); font-weight:600; }
+    .map-placeholder { background:linear-gradient(135deg, #e0f2f1, #b2dfdb); border-radius:20px; height:100%; min-height:350px; display:flex; align-items:center; justify-content:center; font-size:3rem; color:var(--teal); position:relative; overflow:hidden; }
+    .map-placeholder::after { content:'Str. Fabricii de Zahăr 78\nCluj-Napoca, 400517\n\n☎ 0264 412 850'; white-space:pre-line; text-align:center; font-size:1rem; color:var(--teal-dark); font-weight:600; }
+    .map-placeholder i { position:absolute; top:30%; font-size:3rem; opacity:0.3; }
+
+    /* FOOTER */
+    footer { background:var(--teal-dark); color:white; padding:40px 60px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    footer .logo { color:white; }
+    footer p { opacity:0.6; font-size:0.85rem; }
+    footer .social { display:flex; gap:16px; }
+    footer .social a { width:40px; height:40px; border:1px solid rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; text-decoration:none; transition:all 0.3s; }
+    footer .social a:hover { background:var(--teal); border-color:var(--teal); }
+
+    @media(max-width:768px){
+      nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      .hero { padding:100px 24px 60px; }
+      .hero-visual { display:none; }
+      .hero-stats { gap:24px; }
+      .servicii, .recenzii, .contact { padding:60px 24px; }
+      .despre { grid-template-columns:1fr; padding:60px 24px; gap:40px; }
+      .contact-wrapper { grid-template-columns:1fr; }
+      .urgente { padding:16px 24px; flex-wrap:wrap; text-align:center; }
+      footer { flex-direction:column; align-items:center; text-align:center; padding:32px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-icon"><i class="fas fa-paw"></i></div>
+      Pet<span>Care</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#despre">Despre Noi</a></li>
+      <li><a href="#recenzii">Recenzii</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:0264412850" class="nav-cta"><i class="fas fa-phone"></i> 0264 412 850</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-shield-heart"></i>
+        Cabinet Veterinar Autorizat · Cluj-Napoca
+      </div>
+      <h1>Sănătatea<br/><span>animalului tău</span><br/>pe primul loc</h1>
+      <p>Servicii veterinare complete cu grijă și profesionalism. Consultații, urgențe, chirurgie și programe preventive pentru câini și pisici.</p>
+      <div class="hero-actions">
+        <a href="tel:0264412850" class="btn-primary"><i class="fas fa-phone"></i> Programare Rapidă</a>
+        <a href="#servicii" class="btn-secondary">Vezi Servicii</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num" data-count="15">0</div><div class="stat-label">Ani Experiență</div></div>
+        <div><div class="stat-num" data-count="2400">0</div><div class="stat-label">Pacienți Tratați</div></div>
+        <div><div class="stat-num" data-count="4">0</div><div class="stat-label">Veterinari</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="paw-circle"></div>
+      <i class="fas fa-paw paw-icon"></i>
+    </div>
+  </section>
+
+  <div class="urgente">
+    <i class="fas fa-ambulance"></i>
+    <strong>URGENȚE 24/7</strong>
+    <span>|</span>
+    <span>Sunați acum: <strong>0264 412 850</strong></span>
+    <span>|</span>
+    <i class="fas fa-location-dot"></i>
+    <span>Str. Fabricii de Zahăr 78, Cluj-Napoca</span>
+  </div>
+
+  <section class="servicii" id="servicii">
+    <div class="section-header">
+      <div class="section-label">Ce oferim</div>
+      <h2 class="section-title">Servicii Veterinare Complete</h2>
+    </div>
+    <div class="servicii-grid">
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-stethoscope"></i></div>
+        <h3>Consultație Generală</h3>
+        <p>Examinare completă, diagnosticare și recomandări de tratament personalizate pentru animalul tău de companie.</p>
+        <div class="serviciu-price">De la 80 lei</div>
+      </div>
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-syringe"></i></div>
+        <h3>Vaccinuri & Prevenție</h3>
+        <p>Programe complete de vaccinare și deparazitare internă și externă, adaptate vârstei și stilului de viață.</p>
+        <div class="serviciu-price">De la 60 lei</div>
+      </div>
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-microscope"></i></div>
+        <h3>Analize & Laborator</h3>
+        <p>Analize de sânge, urină, biochimie și microbiologie cu rezultate în aceeași zi sau la 24 ore.</p>
+        <div class="serviciu-price">De la 150 lei</div>
+      </div>
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-x-ray"></i></div>
+        <h3>Radiologie & Ecografie</h3>
+        <p>Echipamente moderne de imagistică pentru diagnosticare precisă fără proceduri invazive.</p>
+        <div class="serviciu-price">De la 120 lei</div>
+      </div>
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-scalpel"></i></div>
+        <h3>Chirurgie Veterinară</h3>
+        <p>Intervenții chirurgicale de la sterilizare până la ortopedie, cu monitorizare post-operatorie completă.</p>
+        <div class="serviciu-price">De la 400 lei</div>
+      </div>
+      <div class="serviciu-card">
+        <div class="serviciu-icon"><i class="fas fa-tooth"></i></div>
+        <h3>Stomatologie</h3>
+        <p>Detartraj, extracții și tratamente dentare pentru menținerea sănătății orale a animalelor de companie.</p>
+        <div class="serviciu-price">De la 200 lei</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:100px 60px; background:white;">
+    <div class="despre" style="padding:0;">
+      <div class="despre-visual">
+        <div class="despre-visual-box">
+          <div class="dr-icon">🩺</div>
+          <h3>Dr. Andreea Moldovan</h3>
+          <p>Medic Veterinar Principal<br/>15 ani experiență</p>
+        </div>
+        <div class="despre-badge">
+          <div class="despre-badge-icon"><i class="fas fa-award"></i></div>
+          <div>
+            <div style="font-weight:700; font-size:0.9rem; color:var(--teal-dark)">Acreditată CMVRO</div>
+            <div style="font-size:0.8rem; color:var(--grey)">Colegiul Medicilor Veterinari</div>
+          </div>
+        </div>
+      </div>
+      <div class="despre-text" id="despre">
+        <div class="section-label">Povestea noastră</div>
+        <h2>Un cabinet cu suflet, nu doar cu diplomă</h2>
+        <p>Am deschis PetCare în 2010 cu un singur scop: să oferim animalelor din Cluj îngrijire medicală la standardele cele mai înalte, cu empatie și respect față de fiecare pacient.</p>
+        <p>Echipa noastră de 4 medici veterinari, 3 asistenți și un specialist în comportament animal lucrează zilnic pentru sănătatea și fericirea companionilor voștri blănoși.</p>
+        <div class="diplome">
+          <div class="diploma-item"><i class="fas fa-graduation-cap"></i><span>Absolventă USAMV Cluj-Napoca – Medicină Veterinară</span></div>
+          <div class="diploma-item"><i class="fas fa-certificate"></i><span>Specializare în Chirurgie Veterinară – Wien, Austria</span></div>
+          <div class="diploma-item"><i class="fas fa-award"></i><span>Membră CMVRO din 2009 – Nr. 14.232</span></div>
+          <div class="diploma-item"><i class="fas fa-heart"></i><span>Partener oficial Royal Canin & Hill's Science Diet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recenzii" id="recenzii">
+    <div class="section-header">
+      <div class="section-label">Ce spun clienții</div>
+      <h2 class="section-title" style="color:white">Peste 500 de familii ne-au ales</h2>
+    </div>
+    <div class="recenzii-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Cel mai bun cabinet veterinar din Cluj! Dr. Moldovan a salvat viața lui Milo când nimeni altcineva nu știa ce are. Profesioniști adevărați, cu suflet mare!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AM</div>
+          <div><div class="reviewer-name">Alexandru M.</div><div class="reviewer-pet">🐕 Milo, Golden Retriever</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Prețuri corecte, veterinari foarte buni și ambianță curată, plăcută. Am venit cu pisica la sterilizare și totul a decurs perfect. Recomand cu toată inima!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">IP</div>
+          <div><div class="reviewer-name">Ioana P.</div><div class="reviewer-pet">🐈 Luna, Pisică Europeană</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"La urgență de duminică seara, singura clinică care a răspuns și ne-a ajutat. Bravo echipei PetCare! Acum Max e sănătos și fericit datorită vouă."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">RB</div>
+          <div><div class="reviewer-name">Radu B.</div><div class="reviewer-pet">🐕 Max, Labrador</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-header">
+      <div class="section-label">Unde ne găsiți</div>
+      <h2 class="section-title">Contact & Program</h2>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h2>Programați o consultație</h2>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-detail">
+            <h4>Telefon</h4>
+            <p>0264 412 850 (urgențe 24/7)<br/>0751 234 567 (WhatsApp)</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-detail">
+            <h4>Email</h4>
+            <p>contact@petcarecluj.ro</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+          <div class="contact-detail">
+            <h4>Adresă</h4>
+            <p>Str. Fabricii de Zahăr 78<br/>Cluj-Napoca, jud. Cluj 400517</p>
+          </div>
+        </div>
+        <h4 style="margin:20px 0 12px; color:var(--teal-dark)">Program de lucru</h4>
+        <div class="program-grid">
+          <div class="program-row"><strong>Lun–Vin</strong><span>08:00–20:00</span></div>
+          <div class="program-row"><strong>Sâmbătă</strong><span>09:00–16:00</span></div>
+          <div class="program-row"><strong>Duminică</strong><span>Urgențe</span></div>
+          <div class="program-row"><strong>Urgențe</strong><span>24/7</span></div>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <i class="fas fa-map-marker-alt"></i>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo" style="color:white">
+      <div class="logo-icon"><i class="fas fa-paw"></i></div>
+      Pet<span>Care</span> Cluj
+    </div>
+    <p>© 2025 Cabinet Veterinar PetCare Cluj-Napoca. Toate drepturile rezervate.</p>
+    <div class="social">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursor-follower');
+    document.addEventListener('mousemove', e => {
+      gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+      gsap.to(follower, { x: e.clientX, y: e.clientY, duration: 0.3 });
+    });
+
+    // Hero animations
+    gsap.from('.hero-badge', { opacity:0, y:30, duration:0.8, delay:0.2 });
+    gsap.from('.hero h1', { opacity:0, y:50, duration:1, delay:0.4 });
+    gsap.from('.hero p', { opacity:0, y:30, duration:0.8, delay:0.6 });
+    gsap.from('.hero-actions', { opacity:0, y:30, duration:0.8, delay:0.8 });
+    gsap.from('.hero-stats > div', { opacity:0, y:20, duration:0.6, delay:1, stagger:0.15 });
+    gsap.from('.paw-icon', { opacity:0, scale:0.5, duration:1.2, delay:0.5, ease:'back.out(1.7)' });
+
+    // Counter animation
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const target = +el.dataset.count;
+      ScrollTrigger.create({ trigger: el, once: true, onEnter: () => {
+        gsap.to({ val:0 }, { val: target, duration: 2, ease:'power2.out', onUpdate: function() {
+          el.textContent = Math.round(this.targets()[0].val) + (target >= 1000 ? '+' : '');
+        }});
+      }});
+    });
+
+    // Cards scroll reveal
+    gsap.utils.toArray('.serviciu-card, .review-card').forEach(el => {
+      gsap.from(el, { opacity:0, y:50, duration:0.7, ease:'power2.out',
+        scrollTrigger: { trigger:el, start:'top 85%', once:true }
+      });
+    });
+  </script>
+</body>
+</html>
